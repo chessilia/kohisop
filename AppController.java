@@ -4,7 +4,16 @@ public class AppController {
         OrderService orderService = new OrderService();
         orderService.kumpulkanPesanan();
 
-        double setelahPajak = 15000.0;
+        double setelahPajak = PajakKalkulator.tampilRingkasanPajak(
+            orderService.pesanan, 
+            orderService.pesanan.daftarMenu, 
+            orderService.pesanan.jumlah
+        );
+
+        if (setelahPajak <= 0) {
+            System.out.println("Tidak ada transaksi untuk diproses.");
+            return;
+        }
 
         PembayaranService payment = new PembayaranService();
         payment.prosesPembayaran(setelahPajak);

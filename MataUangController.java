@@ -7,7 +7,7 @@ interface MataUang {
 
 class USD implements MataUang {
     public double convert(double idr) {
-        return idr / 15000.0;
+        return idr / 15.0;
     }
     public String getNama() {
         return "USD";
@@ -16,7 +16,7 @@ class USD implements MataUang {
 
 class JPY implements MataUang {
     public double convert(double idr) {
-        return idr * 10.0;
+        return idr * 1.0;
     }
     public String getNama() {
         return "JPY";
@@ -25,7 +25,7 @@ class JPY implements MataUang {
 
 class MYR implements MataUang {
     public double convert(double idr) {
-        return idr / 4000.0;
+        return idr / 4.0;
     }
     public String getNama() {
         return "MYR";
@@ -34,7 +34,7 @@ class MYR implements MataUang {
 
 class EUR implements MataUang {
     public double convert(double idr) {
-        return idr / 16000.0;
+        return idr / 16.0;
     }
     public String getNama() {
         return "EUR";
